@@ -1,0 +1,18 @@
+name = "tutien"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Client đã build (packages/client/dist) được phục vụ như file tĩnh; /ws/* đi vào Worker.
+[assets]
+directory = "../client/dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/ws/*"]
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+# Gói Workers Free chỉ cho Durable Object loại SQLite.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

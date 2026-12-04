@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "client", "url": "http://127.0.0.1:5173" },
+    { "name": "server", "url": "http://127.0.0.1:8787" }
+  ]
+}

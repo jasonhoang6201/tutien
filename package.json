@@ -1,0 +1,21 @@
+{
+  "name": "tutien",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "cd packages/client && vite --host 127.0.0.1",
+    "dev:server": "npm run build && cd packages/server && wrangler dev --port 8787 --ip 127.0.0.1",
+    "build": "cd packages/client && vite build",
+    "typecheck": "tsc -p packages/shared && tsc -p packages/client && tsc -p packages/server",
+    "deploy": "npm run build && cd packages/server && wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
