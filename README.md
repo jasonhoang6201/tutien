@@ -59,4 +59,6 @@ docs/       research, thiết kế, art
 2. Đăng ký trong `packages/shared/src/data/champions/index.ts`.
 3. Thêm sprite (texture key `hero-<bậc>-<hướng>-<khung>`) trong `packages/client/src/render/pixelArt.ts`.
 
+Hiệu ứng hình của skill: theo quy tắc trong [docs/04-hieu-ung-skill.md](docs/04-hieu-ung-skill.md) (pixelfx, thư mục `fx/tutien/` cho hiệu ứng tự làm).
+
 Khối hiệu ứng mới: thêm một kiểu vào `SkillEffect` (`types.ts`), xử lý logic trong `World.fire()`, xử lý hình trong `FxRenderer.skill()`.

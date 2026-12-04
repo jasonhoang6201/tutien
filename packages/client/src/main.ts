@@ -21,6 +21,8 @@ const start = () => {
     scene: [],
   });
   game.scene.add('game', GameScene, true, { session, settings });
+  // chỉ bản dev: để kiểm tra tự động từ console (gửi input, đo FPS)
+  if (import.meta.env.DEV) (window as unknown as { __game: Phaser.Game }).__game = game;
 };
 // Chờ font tải xong để chữ trên canvas không dùng font dự phòng.
 (document.fonts?.ready ?? Promise.resolve()).then(start);

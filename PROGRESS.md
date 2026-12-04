@@ -37,6 +37,19 @@
   - `wrangler dev` + 2 client WebSocket: cùng phòng, ~10 snapshot/giây, di chuyển và skill đồng bộ, lệnh debug bị server chặn.
 - Chưa làm: map Tiled + va chạm địa hình + sông/rừng, fog of war, cắm mắt, bò chờ cứu, shop/đan dược, roguelike 3 tầng, snapshot nhị phân, đăng nhập Supabase, deploy thật (cần bạn đăng nhập Cloudflare).
 
+## 2026-12-04 · vòng 5: hiệu ứng skill kiểu pixel (pixelfx)
+- Clone pixelfx vào `vendor/pixelfx` (gitignore), cài skill `pixelfx` vào `~/.claude/skills`. Copy core + 14 hiệu ứng vào `packages/client/src/vendor/pixelfx` (416 KB mã nguồn, kèm LICENSE).
+- `render/pixelFx.ts`: vẽ hiệu ứng ở pixel gốc vào 2 frame (sau/trước nhân vật), upload 3 texture (back, front color, front light ADD), 30 lần/giây.
+- `render/fx.ts`: 10 skill, trúng đòn, quái chết, lên cấp, tấn thăng, lôi kiếp dùng hiệu ứng pixelfx; bảng ánh xạ ở docs/04 mục 7.
+- Camera bám vị trí thực, sprite không làm tròn theo pixel gốc.
+- Quy tắc làm hiệu ứng cho skill mới: [docs/04-hieu-ung-skill.md](docs/04-hieu-ung-skill.md). Thư mục hiệu ứng tự làm: `packages/client/src/vendor/pixelfx/fx/tutien/` (symlink từ `vendor/pixelfx/src/fx/tutien` để dùng tool render/check).
+- Đã kiểm tra (Chrome trong app, 1440×900, zoom 3):
+  - Chụp giữa hiệu ứng cả 10 skill + tấn thăng; sửa 4 hiệu ứng cháy trắng (Bát Cực Băng, Lôi Động, Đế Ấn Quyết, Phật Nộ Hỏa Liên) và chưởng quá to.
+  - CPU mỗi khung (sim + render): 134 quái không skill 6,0 ms; 145 quái + 21 skill liên tục trung bình 11,6 ms, nặng nhất 20,4 ms. Lớp pixel: vẽ 2,7 ms + upload 1,2 ms mỗi lần (30 lần/giây).
+  - Build client 1,54 MB (425 KB gzip), tăng 0,1 MB so với vòng 4.
+- **Chưa đo** thời gian GPU, chưa thử trên máy yếu. Chưa kiểm tra chế độ online với hiệu ứng mới ngoài việc server phục vụ đúng bản build.
+- Phật Nộ Hỏa Liên và Đại Thiên Tạo Hóa Chưởng đang dùng hiệu ứng tạm, nên tự làm hiệu ứng riêng.
+
 ## Việc tiếp theo
 1. Duyệt các mục [CHỜ DUYỆT] trong docs/02 (hệ căn nguyên, Khí loạn, bảng skill, quái, level qua 3 tầng).
 2. Map: vẽ bằng Tiled (sông, rừng, nhiều trận nhãn), thêm va chạm + đường đi cho quái đi bộ / bơi / bay.

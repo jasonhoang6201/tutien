@@ -136,7 +136,9 @@ export class GameScene extends Phaser.Scene {
     this.syncItems(curr);
     for (const e of this.session.drainFx()) { this.fx.play(e, this.session.myId); this.hud.onFx(e, this.me); }
     const mv = this.me && this.heroes.get(this.me.id);
+    // camera bám vị trí thực (không làm tròn): roundPixels chỉ làm tròn theo pixel màn hình, nên cảnh trôi đều thay vì nhảy từng pixel gốc (= zoom pixel màn hình)
     if (mv) this.cameras.main.centerOn(mv.spr.x, mv.spr.y - 8);
+    this.fx.update(dt);
     this.hud.update(curr, this.me, dt);
     this.perf(curr, dt);
   }
@@ -150,9 +152,9 @@ export class GameScene extends Phaser.Scene {
       const q = prev?.players.find(o => o.id === p.id), x = m2px(q ? lerp(q.x, p.x, a) : p.x), y = m2px(q ? lerp(q.y, p.y, a) : p.y);
       v.walkT = p.moving ? v.walkT + dt * (p.buffs.flight > 0 ? 1.6 : 1) : 0;
       const tier = tierOf(p.realm), step = p.moving ? Math.floor(v.walkT * 8) % 4 : 0;
-      v.spr.setTexture(`hero-${tier}-${faceIndex(p.face)}-${step}`).setPosition(Math.round(x), Math.round(y)).setDepth(y).setVisible(p.dead <= 0);
+      v.spr.setTexture(`hero-${tier}-${faceIndex(p.face)}-${step}`).setPosition(x, y).setDepth(y).setVisible(p.dead <= 0);
       v.shadow.setPosition(x, y).setVisible(p.dead <= 0);
-      v.name.setPosition(Math.round(x), Math.round(y) - 34).setVisible(p.id !== this.session.myId && p.dead <= 0);
+      v.name.setPosition(x, y - 34).setVisible(p.id !== this.session.myId && p.dead <= 0);
       const fc = hex(p.fxColors[p.fxColors.length - 1]!);
       if (v.light) { v.light.setPosition(x, y - 10); v.light.setColor(fc); v.light.radius = p.buffs.damageUp > 0 ? 150 : 100 + p.realm * 6; }
       // 3 viên nguyên tố xoay trên đầu
@@ -197,10 +199,10 @@ export class GameScene extends Phaser.Scene {
       if (Math.abs(e.x - v.lastX) > 0.01) { v.flip = e.x < v.lastX; v.lastX = e.x; }
       v.animT += dt;
       const fr = Math.floor(v.animT * ENEMY_FPS[e.type]!) % ENEMY_FRAMES[e.type]!;
-      v.spr.setTexture(`en-${e.type}-${fr}`).setFlipX(v.flip).setPosition(Math.round(x), Math.round(y)).setDepth(y).setAlpha(e.spawnT > 0 ? 0.35 : 1).setScale(e.elite ? 1.35 : 1);
+      v.spr.setTexture(`en-${e.type}-${fr}`).setFlipX(v.flip).setPosition(x, y).setDepth(y).setAlpha(e.spawnT > 0 ? 0.35 : 1).setScale(e.elite ? 1.35 : 1);
       v.shadow.setPosition(x, y);
       v.bar.clear();
-      if (e.hp < e.max) { const w = 12, bx = Math.round(x - w / 2), by = Math.round(y - (e.type === 'buc' ? 22 : e.type === 'thach' ? 17 : 13)); v.bar.fillStyle(0x0d0b10).fillRect(bx - 1, by - 1, w + 2, 3); v.bar.fillStyle(e.elite ? 0xe0b34a : 0xd4493b).fillRect(bx, by, Math.max(1, Math.round(w * e.hp / e.max)), 1); }
+      if (e.hp < e.max) { const w = 12, bx = x - w / 2, by = y - (e.type === 'buc' ? 22 : e.type === 'thach' ? 17 : 13); v.bar.fillStyle(0x0d0b10).fillRect(bx - 1, by - 1, w + 2, 3); v.bar.fillStyle(e.elite ? 0xe0b34a : 0xd4493b).fillRect(bx, by, Math.max(1, Math.round(w * e.hp / e.max)), 1); }
     }
     for (const [id, v] of this.enemies) if (!seen.has(id)) { v.spr.destroy(); v.shadow.destroy(); v.bar.destroy(); this.enemies.delete(id); }
   }
@@ -221,6 +223,6 @@ export class GameScene extends Phaser.Scene {
   private perf(s: Snapshot, dt: number) {
     this.perfAcc -= dt; if (this.perfAcc > 0 || !this.settings.showPerf) return; this.perfAcc = 0.25;
     const el = document.getElementById('perf')!, mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
-    el.innerHTML = `FPS <b>${this.game.loop.actualFps.toFixed(0)}</b> · zoom <b>${this.cameras.main.zoom}×</b>\nQuái <b>${s.enemies.length}</b> · object <b>${this.children.length}</b>\n${this.session.online ? 'Online' : 'Offline'} · tick <b>${s.tick}</b>\nBộ nhớ JS <b>${mem ? (mem.usedJSHeapSize / 1048576).toFixed(0) + ' MB' : 'không đo được'}</b>`;
+    el.innerHTML = `FPS <b>${this.game.loop.actualFps.toFixed(0)}</b> · zoom <b>${this.cameras.main.zoom}×</b>\nQuái <b>${s.enemies.length}</b> · object <b>${this.children.length}</b>\nHiệu ứng pixel <b>${this.fx.px.count}</b> · vẽ <b>${this.fx.px.lastMs.toFixed(1)}</b> + upload <b>${this.fx.px.lastUploadMs.toFixed(1)} ms</b>\n${this.session.online ? 'Online' : 'Offline'} · tick <b>${s.tick}</b>\nBộ nhớ JS <b>${mem ? (mem.usedJSHeapSize / 1048576).toFixed(0) + ' MB' : 'không đo được'}</b>`;
   }
 }

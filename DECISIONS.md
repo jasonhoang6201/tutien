@@ -35,6 +35,12 @@ Ghi các quyết định đã chốt và lỗi critical đã gặp + cách fix. 
 - Toàn bộ là code chạy trên trình duyệt: Claude tự chạy, chụp màn hình, đo FPS sau mỗi thay đổi. Godot cần editor GUI và export mới kiểm tra được.
 - Bù cho việc không có editor: map dùng Tiled (miễn phí); làm trang debug chỉnh thông số hiệu ứng bằng thanh trượt.
 
+### 2026-12-04 (vòng 5) · Hiệu ứng skill chuyển sang pixel (pixelfx)
+- Bỏ kiểu hiệu ứng mượt ở độ phân giải màn hình (quyết định "render lai" vòng 1). Hiệu ứng skill vẽ ở pixel gốc bằng thư viện pixelfx (MIT), cùng lưới với sprite. Ánh sáng của hiệu ứng blend ADD lên cảnh; bloom, chỉnh màu, vignette vẫn giữ.
+- Chạy code hiệu ứng trực tiếp (không xuất sprite sheet) vì nhiều skill có vị trí, hướng, màu đổi theo trận (đạn bay theo hướng ngắm, màu dị hỏa).
+- Skill mới chưa có hiệu ứng khớp thì tự làm theo quy trình của pixelfx, đặt trong `fx/tutien/`. Quy tắc đầy đủ: [docs/04-hieu-ung-skill.md](docs/04-hieu-ung-skill.md).
+- Camera bám vị trí thực của nhân vật (không làm tròn theo pixel gốc); `roundPixels` làm tròn theo pixel màn hình.
+
 ## Đang chờ duyệt (xem docs/02)
 - Hệ căn nguyên Q/W/E = nguyên tố + tài nguyên + chỉ số; bảng khắc chế ngũ hành có thêm Lôi.
 - Bấm sai tổ hợp = Khí loạn (khóa 1,2 giây, không mất tài nguyên).
@@ -57,4 +63,6 @@ Ghi các quyết định đã chốt và lỗi critical đã gặp + cách fix. 
 - 2026-12-04 · Wrangler 4.171 yêu cầu Node ≥ 22.12; máy mặc định Node 20.19. Fix: `.nvmrc` = 24, chạy `nvm use 24` trước mọi lệnh npm.
 - 2026-12-04 · Dev server khởi động qua `.claude/launch.json` (bash -lc) bị macOS chặn đọc thư mục Desktop (`getcwd: Operation not permitted`). Fix: chạy Vite/wrangler từ terminal, launch.json chỉ trỏ URL.
 - 2026-12-04 · **Chưa fix:** snapshot JSON 15,6 KB khi có 173 quái → ~150 KB/s mỗi người ở 10 lần/giây. Trước khi chơi online thật phải: mã hóa nhị phân, chỉ gửi quái trong tầm nhìn (fog), gửi delta.
+- 2026-12-04 · Hiệu ứng pixel cháy trắng màn hình. Nguyên nhân: `light` của pixelfx (0,8–1) + nguồn sáng Phaser intensity 3–4 + bloom cộng dồn. Fix: `light` 0,35–0,6, `flash` ≤ 1,5. Quy tắc ghi trong docs/04 mục 2.
+- 2026-12-04 · Lớp hiệu ứng pixel tốn 18 ms/khung khi 16 hiệu ứng lớn chạy cùng lúc. Fix: chỉ mô phỏng + vẽ + upload 30 lần/giây (tốc độ thiết kế của pixelfx), giới hạn 40 hiệu ứng, 18 hiệu ứng `minor`.
 - Ghi chú đo đạc: ảnh chụp từ khung trình duyệt ẩn không cập nhật canvas; muốn xem khung hình phải chạy `update()` thủ công rồi xuất `canvas.toDataURL()`.
