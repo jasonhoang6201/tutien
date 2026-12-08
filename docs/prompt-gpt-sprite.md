@@ -1,6 +1,6 @@
 # Prompt cho ChatGPT vẽ sprite nhân vật
 
-Gửi kèm ảnh `art/tieu-viem/0/anh-mau-base.png` ở mọi lượt, để GPT giữ đúng mặt, tóc, áo và thước.
+Gửi kèm `art/tieu-viem/0/anh-mau-base.png` (nhân vật) và `art/tieu-viem/0/huyen-trong-xich-mau.png` (thước) ở mọi lượt, để GPT giữ đúng mặt, tóc, áo và thước.
 Prompt viết tiếng Anh vì model ảnh của GPT bám theo tiếng Anh sát hơn.
 
 Cách dùng:
@@ -19,86 +19,18 @@ Thông số chung so với lần thử trước:
 
 Ảnh 1536×1024 xếp vừa 2×3 ô 512×512. Nhân vật cao 96 × 4 = 384 px.
 
-Vũ khí là Huyền Trọng Xích: tấm đá sắt khổng lồ, dài bằng người, rộng khoảng 1/4 chiều dài, mặt đá tím xám nhiều mảng góc cạnh, mạng vân đỏ cam phân nhánh từ lõi vàng ở chuôi. Ảnh tham chiếu gửi kèm làm ảnh thứ hai: `huyen-trong-xich-moi.png` khi đã làm lại base, trước đó dùng `huyen-trong-xich-mau.png`. Prompt ghi rõ "NOT a sword, NOT a wooden stick" vì lần đầu GPT vẽ thành kiếm, lần sau thành thanh gỗ.
+Vũ khí là Huyền Trọng Xích: tấm đá sắt to, dài khoảng 3/4 người, mặt đá tím xám nhiều mảng góc cạnh, cạnh gồ ghề, lõi vàng cam gần chuôi và mạng vân đỏ cam phân nhánh. Ảnh tham chiếu gửi kèm làm ảnh thứ hai: `huyen-trong-xich-mau.png`. Prompt ghi rõ "NOT a sword, NOT a wooden stick" vì lần đầu GPT vẽ thành kiếm, lần sau thành thanh gỗ.
 
-## Làm lại ảnh base (nhân vật + Huyền Trọng Xích mới)
+## Ảnh tham chiếu (base)
 
-Làm khi còn quota, trước khi làm combo. Có 2 lượt trong cùng một chat. Kết quả của lượt 2 thay cho
-`anh-mau-base.png` trong mọi prompt bên dưới.
-
-Thước mới (ý tưởng: `art/tieu-viem/0/y-tuong-thuoc.png`):
-- Tấm đá sắt khổng lồ, dài bằng chiều cao người, rộng khoảng 1/4 chiều dài, đầu xa hơi rộng hơn đầu chuôi.
-- Mặt đá tím xám ghép từ nhiều mảng góc cạnh như đá bazan nứt.
-- Mạng vân đỏ cam phát sáng phân nhánh từ một lõi vàng ở chuôi.
-
-Prompt chỉ tả các đặc điểm này. Không gửi ảnh ý tưởng cho GPT chép lại, để vũ khí là thiết kế riêng của game.
-
-### Lượt 1: vẽ riêng cây thước
-
-Không kèm ảnh.
-```
-Draw ONE 1024x1024 image: a pixel art game weapon sprite, shown twice side by side:
-left, lying flat and horizontal (side view); right, held diagonally at 45 degrees (3/4 view).
-
-Weapon "Huyen Trong Xich": a colossal stone-iron RULER, NOT a sword, NOT a club, NOT a wooden stick.
-- a long, thick, slightly flattened slab, width about 1/4 of its length, a little wider at the far end
-  than at the handle; the far end is blunt and irregular, no point
-- rough rocky edges, slightly uneven, like a slab broken out of a cliff
-- surface: dark purple-grey rock made of many small angular faceted plates, like cracked basalt or scales,
-  each plate with a lighter top-left edge and a darker bottom edge
-- a network of glowing red-orange veins over the whole slab, branching like lava rivers or leaf veins:
-  thick main veins run from the handle to the far end and split into thinner branches;
-  a bright yellow-orange core where the veins meet the handle
-- very short dark handle with a metal collar
-- it looks heavy enough to crush a boulder
-
-Style: hand-crafted pixel art on a square grid, each art pixel = 4x4 image pixels, the weapon about
-120 art pixels long; 32 colors, hue-shifted shading, light from top-left; dark outline; veins drawn as
-solid bright pixels with a 1-pixel darker red border, no soft glow halo; clean pixel clusters,
-no stray pixels, no noise, no blur, no gradients; transparent background (PNG with alpha), no text.
-```
-
-Lưu ảnh đạt thành `art/tieu-viem/0/huyen-trong-xich-moi.png`. Nếu vân sáng ra mờ hoặc nhòe, gửi:
-`Make the veins crisper: solid bright pixels, 1-2 pixels wide, no glow blur.`
-
-### Lượt 2: nhân vật cầm thước
-
-Kèm 2 ảnh, đúng thứ tự: `anh-mau-base.png` (nhân vật), rồi ảnh thước vừa có (vũ khí).
-```
-Two attached images: the first is the exact character reference, the second is the exact weapon
-reference. Draw ONE 1024x1024 image: the character holding this weapon, idle battle stance,
-full body, centered, empty space around.
-
-Character:
-- young female warrior, chibi proportions, head about 1/3 of total height
-- brown high ponytail with a red hair tie, loose bangs framing the face
-- eyes: large anime eyes with a clearly visible WHITE sclera, dark brown iris, black pupil,
-  one 1-pixel white highlight (sclera at least 2 art pixels wide)
-- black and red layered robe, grey metal shoulder and chest plates, red sash at the waist
-
-Weapon: exactly the weapon from the second image, same purple-grey faceted rock, same branching
-red-orange veins and bright core at the handle. Its length is about equal to her full height and it is
-far too big for her size: she holds it with one hand on the handle, the slab resting diagonally with
-the far end on the ground at the screen-right, in front of her feet.
-
-Pose: feet apart, knees slightly bent, facing screen-right in 3/4 view (down-right), free hand in a fist,
-calm confident expression.
-
-Style: hand-crafted pixel art on a square grid, each art pixel = exactly 4x4 image pixels, character
-96 art pixels tall; 32 colors, hue-shifted shading (shadows toward purple, highlights toward warm
-yellow), 3 tones per material, light from top-left; dark outline on the outer silhouette, inner lines in a
-darker shade of the local color, 1-pixel bright rim light on metal edges; clean pixel clusters, no stray
-pixels, no noise, no dithering, no anti-aliasing, no blur, no gradients; transparent background
-(PNG with alpha), no ground, no shadow, no text.
-```
-
-Lưu ảnh đạt thành `art/tieu-viem/0/anh-mau-base-2.png`. Từ đó về sau, các prompt bên dưới dùng:
-- `anh-mau-base-2.png` thay cho `anh-mau-base.png`;
-- `huyen-trong-xich-moi.png` thay cho `huyen-trong-xich-mau.png`.
+Base hiện tại (chốt 2026-12-09): `art/tieu-viem/0/anh-mau-base.png`, nền trong suốt, nhân vật cầm Huyền Trọng Xích
+bản đá tím xám có mạng vân đỏ cam. Thước cắt riêng: `art/tieu-viem/0/huyen-trong-xich-mau.png`.
+Mọi prompt dưới đây gửi kèm 2 ảnh này. Base cũ (thước xám nứt đỏ) đổi tên thành `anh-mau-base-cu.png`;
+các lần thử làm base: `gpt/base-2-thu1.webp`, `gpt/base-2-thu2.webp` (bản được chọn).
 
 ## Combo 3 đòn đánh thường (3 lượt, cùng một chat)
 
-Mỗi đòn một ảnh. Gửi 3 prompt dưới đây lần lượt trong cùng một chat. Lượt 1 kèm 2 ảnh, đúng thứ tự: `anh-mau-base.png` rồi `huyen-trong-xich-mau.png` (thước cắt riêng từ ảnh mẫu).
+Mỗi đòn một ảnh. Gửi 3 prompt dưới đây lần lượt trong cùng một chat. Lượt 1 kèm 2 ảnh, đúng thứ tự: `anh-mau-base.png` rồi `huyen-trong-xich-mau.png`.
 Lượt 2 và 3 kèm ảnh GPT vừa trả ở lượt trước và `huyen-trong-xich-mau.png`.
 
 Tư thế cuối của đòn trước là tư thế đầu của đòn sau, nên 3 đòn nối liền:
@@ -126,17 +58,13 @@ Character (identical in every frame, and in every later image of this chat):
 - eyes: large anime eyes with a clearly visible WHITE sclera, dark brown iris, black pupil,
   one 1-pixel white highlight (sclera at least 2 art pixels wide)
 - black and red layered robe, grey metal shoulder and chest plates, red sash at the waist
-- weapon "Huyen Trong Xich": a colossal stone-iron RULER, NOT a sword, NOT a club, NOT a wooden stick.
-  A long, thick, slightly flattened slab, length about equal to her full height, width about 1/4 of its
-  length, a little wider at the far end than at the handle. The far end is blunt and irregular, no point.
-  Edges are rough and rocky, slightly uneven, like a slab broken out of a cliff.
-  Surface: dark purple-grey rock made of many small angular faceted plates, like cracked basalt or scales,
-  each plate with a lighter top-left edge and a darker bottom edge.
-  Glow: a network of glowing red-orange veins covers the whole slab, branching like lava rivers or leaf
-  veins: thick main veins run from the handle toward the far end and split into thinner branches;
-  a bright yellow-orange core where the veins meet the handle.
-  Very short dark handle with a metal collar, mostly hidden in her fist. It looks heavy enough to crush a
-  boulder. Only one weapon. It keeps this size, thickness, rock texture and vein pattern in every frame.
+- weapon "Huyen Trong Xich": copy it EXACTLY from the second attached image (weapon reference).
+  A colossal stone-iron RULER, NOT a sword, NOT a club, NOT a wooden stick: a long, thick, flattened slab,
+  length about 3/4 of her height, width about 1/4 of its length. Rough rocky edges made of chunky
+  angular stones, a blunt end, no point. Surface: dark purple-grey faceted rock plates, each plate with a
+  lighter top-left edge. A bright yellow-orange core near the handle; glowing red-orange veins branch from
+  the core and run along the slab to the far end. Short brown wrapped handle.
+  Only one weapon. It keeps this size, rock texture and vein pattern in every frame.
 
 Style (for every image in this chat):
 - hand-crafted pixel art on a square grid, each art pixel = exactly 4x4 image pixels,
@@ -165,8 +93,8 @@ directions (left/right of the image). She faces screen-right.
 
 ```
 Same character, same style, same size and same baseline as the previous image. The weapon must match
-the attached weapon reference: colossal purple-grey faceted rock slab, branching glowing red-orange
-veins from a bright core at the handle, length about her full height, width about 1/4 of its length.
+the attached weapon reference: colossal purple-grey faceted rock slab, rough rocky edges, branching
+glowing red-orange veins from a bright core near the handle, length about 3/4 of her height.
 Draw ONE 1024x1024 image: 4 frames, 2 rows x 2 columns, 512x512 cells, read left to right, top row first.
 
 Motion: combo attack 2 of 3, a rising diagonal backhand. It starts from the end pose of attack 1
@@ -185,8 +113,8 @@ Motion: combo attack 2 of 3, a rising diagonal backhand. It starts from the end 
 
 ```
 Same character, same style, same size and same baseline as the previous images. The weapon must match
-the attached weapon reference: colossal purple-grey faceted rock slab, branching glowing red-orange
-veins from a bright core at the handle, length about her full height, width about 1/4 of its length.
+the attached weapon reference: colossal purple-grey faceted rock slab, rough rocky edges, branching
+glowing red-orange veins from a bright core near the handle, length about 3/4 of her height.
 Draw ONE 1536x1024 image: 6 frames, 2 rows x 3 columns, 512x512 cells, read left to right, top row first.
 
 Motion: combo attack 3 of 3, the finisher, a heavy overhead chop. It starts from the end pose of
@@ -212,7 +140,7 @@ Mình sẽ ghép 3 đòn thành một GIF liền nhau để xem nhịp cả comb
 
 ## Prompt test đòn chém đơn (1 lượt, gộp nhân vật + đòn chém)
 
-Dùng khi chỉ thử một lần. Dán vào chat mới, kèm ảnh `anh-mau-base.png`.
+Dùng khi chỉ thử một lần. Dán vào chat mới, kèm 2 ảnh theo thứ tự: `anh-mau-base.png`, `huyen-trong-xich-mau.png`.
 
 ```
 Two attached images: the first is the exact character reference, the second is the exact weapon
@@ -227,17 +155,13 @@ Character (identical in every frame):
 - eyes: large anime eyes with a clearly visible WHITE sclera, dark brown iris, black pupil,
   one 1-pixel white highlight (sclera at least 2 art pixels wide)
 - black and red layered robe, grey metal shoulder and chest plates, red sash at the waist
-- weapon "Huyen Trong Xich": a colossal stone-iron RULER, NOT a sword, NOT a club, NOT a wooden stick.
-  A long, thick, slightly flattened slab, length about equal to her full height, width about 1/4 of its
-  length, a little wider at the far end than at the handle. The far end is blunt and irregular, no point.
-  Edges are rough and rocky, slightly uneven, like a slab broken out of a cliff.
-  Surface: dark purple-grey rock made of many small angular faceted plates, like cracked basalt or scales,
-  each plate with a lighter top-left edge and a darker bottom edge.
-  Glow: a network of glowing red-orange veins covers the whole slab, branching like lava rivers or leaf
-  veins: thick main veins run from the handle toward the far end and split into thinner branches;
-  a bright yellow-orange core where the veins meet the handle.
-  Very short dark handle with a metal collar, mostly hidden in her fist. It looks heavy enough to crush a
-  boulder. Only one weapon. It keeps this size, thickness, rock texture and vein pattern in every frame.
+- weapon "Huyen Trong Xich": copy it EXACTLY from the second attached image (weapon reference).
+  A colossal stone-iron RULER, NOT a sword, NOT a club, NOT a wooden stick: a long, thick, flattened slab,
+  length about 3/4 of her height, width about 1/4 of its length. Rough rocky edges made of chunky
+  angular stones, a blunt end, no point. Surface: dark purple-grey faceted rock plates, each plate with a
+  lighter top-left edge. A bright yellow-orange core near the handle; glowing red-orange veins branch from
+  the core and run along the slab to the far end. Short brown wrapped handle.
+  Only one weapon. It keeps this size, rock texture and vein pattern in every frame.
 
 Motion: a forward overhead chop. All directions are SCREEN directions (left/right of the image).
 She faces screen-right. The ruler travels from BEHIND her (screen-left) over her head and down
@@ -281,17 +205,13 @@ Character (keep identical in every later image):
 - eyes: large anime eyes, each eye has a WHITE sclera on the outer side, a dark brown iris,
   a black pupil and one 1-pixel white highlight. The white of the eye must be clearly visible.
 - black and red layered robe, grey metal shoulder and chest plates, red sash at the waist
-- weapon "Huyen Trong Xich": a colossal stone-iron RULER, NOT a sword, NOT a club, NOT a wooden stick.
-  A long, thick, slightly flattened slab, length about equal to her full height, width about 1/4 of its
-  length, a little wider at the far end than at the handle. The far end is blunt and irregular, no point.
-  Edges are rough and rocky, slightly uneven, like a slab broken out of a cliff.
-  Surface: dark purple-grey rock made of many small angular faceted plates, like cracked basalt or scales,
-  each plate with a lighter top-left edge and a darker bottom edge.
-  Glow: a network of glowing red-orange veins covers the whole slab, branching like lava rivers or leaf
-  veins: thick main veins run from the handle toward the far end and split into thinner branches;
-  a bright yellow-orange core where the veins meet the handle.
-  Very short dark handle with a metal collar, mostly hidden in her fist. It looks heavy enough to crush a
-  boulder. Only one weapon. It keeps this size, thickness, rock texture and vein pattern in every frame.
+- weapon "Huyen Trong Xich": copy it EXACTLY from the second attached image (weapon reference).
+  A colossal stone-iron RULER, NOT a sword, NOT a club, NOT a wooden stick: a long, thick, flattened slab,
+  length about 3/4 of her height, width about 1/4 of its length. Rough rocky edges made of chunky
+  angular stones, a blunt end, no point. Surface: dark purple-grey faceted rock plates, each plate with a
+  lighter top-left edge. A bright yellow-orange core near the handle; glowing red-orange veins branch from
+  the core and run along the slab to the far end. Short brown wrapped handle.
+  Only one weapon. It keeps this size, rock texture and vein pattern in every frame.
 
 Style rules (apply to every image in this chat):
 - hand-crafted pixel art, every pixel aligned to a square grid, each art pixel = exactly 4x4 image pixels
