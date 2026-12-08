@@ -1,0 +1,606 @@
+{
+ "out": "packages/client/src/assets/hero",
+ "name": "tieu-viem-0",
+ "pad": [
+  4,
+  4,
+  4,
+  2
+ ],
+ "palette": "art/tieu-viem/0/sprite-0.png",
+ "sheets": [
+  {
+   "src": "art/tieu-viem/0/sprite-0.png",
+   "foot": [
+    16,
+    59
+   ],
+   "facing": -1,
+   "parts": {
+    "xich": [
+     [
+      27,
+      37,
+      99,
+      99
+     ],
+     [
+      23,
+      37,
+      26,
+      40
+     ]
+    ],
+    "chanT": [
+     [
+      0,
+      50,
+      13,
+      99
+     ]
+    ],
+    "chanP": [
+     [
+      14,
+      50,
+      28,
+      99
+     ]
+    ],
+    "dau": [
+     [
+      0,
+      0,
+      99,
+      25
+     ]
+    ],
+    "tayT": [
+     [
+      0,
+      33,
+      7,
+      40
+     ]
+    ],
+    "than": [
+     [
+      0,
+      0,
+      99,
+      99
+     ]
+    ]
+   },
+   "order": [
+    "chanT",
+    "chanP",
+    "than",
+    "tayT",
+    "xich",
+    "dau"
+   ],
+   "anims": {
+    "idle": {
+     "fps": 4,
+     "frames": [
+      {},
+      {},
+      {},
+      {
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "tayT": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "tayT": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "tayT": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frames": [
+      {
+       "chanT": [
+        -1,
+        0
+       ],
+       "chanP": [
+        1,
+        0
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "dau": [
+        0,
+        1
+       ],
+       "tayT": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "chanT": [
+        0,
+        -2
+       ],
+       "tayT": [
+        0,
+        -1
+       ]
+      },
+      {
+       "chanT": [
+        1,
+        0
+       ],
+       "chanP": [
+        -1,
+        0
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "dau": [
+        0,
+        1
+       ],
+       "tayT": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "chanP": [
+        0,
+        -2
+       ],
+       "xich": [
+        0,
+        -1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "src": "art/tieu-viem/0/tu-the/1-sau-lung.png",
+   "foot": [
+    14,
+    51
+   ],
+   "facing": -1,
+   "parts": {
+    "xich": [
+     [
+      25,
+      33,
+      99,
+      99
+     ]
+    ],
+    "chanT": [
+     [
+      0,
+      45,
+      11,
+      99
+     ]
+    ],
+    "chanP": [
+     [
+      12,
+      45,
+      24,
+      99
+     ]
+    ],
+    "dau": [
+     [
+      0,
+      0,
+      99,
+      22
+     ]
+    ],
+    "than": [
+     [
+      0,
+      0,
+      99,
+      99
+     ]
+    ]
+   },
+   "order": [
+    "chanT",
+    "chanP",
+    "than",
+    "xich",
+    "dau"
+   ],
+   "anims": {
+    "back-idle": {
+     "fps": 4,
+     "frames": [
+      {},
+      {},
+      {},
+      {
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    "back-walk": {
+     "fps": 8,
+     "frames": [
+      {
+       "chanT": [
+        -1,
+        0
+       ],
+       "chanP": [
+        1,
+        0
+       ],
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "chanT": [
+        0,
+        -2
+       ]
+      },
+      {
+       "chanT": [
+        1,
+        0
+       ],
+       "chanP": [
+        -1,
+        0
+       ],
+       "dau": [
+        0,
+        1
+       ],
+       "than": [
+        0,
+        1
+       ],
+       "xich": [
+        0,
+        1
+       ]
+      },
+      {
+       "chanP": [
+        0,
+        -2
+       ],
+       "xich": [
+        0,
+        -1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "src": "art/tieu-viem/0/tu-the/2-lay-da.png",
+   "foot": [
+    14,
+    55
+   ],
+   "facing": 1,
+   "anims": {
+    "windup": {
+     "fps": 1,
+     "frames": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "src": "art/tieu-viem/0/tu-the/3-chem.png",
+   "foot": [
+    20,
+    45
+   ],
+   "facing": 1,
+   "anims": {
+    "strike": {
+     "fps": 1,
+     "frames": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "src": "art/tieu-viem/0/tu-the/4-niem-chu.png",
+   "foot": [
+    20,
+    52
+   ],
+   "facing": 1,
+   "parts": {
+    "tren": [
+     [
+      0,
+      0,
+      99,
+      30
+     ]
+    ],
+    "duoi": [
+     [
+      0,
+      0,
+      99,
+      99
+     ]
+    ]
+   },
+   "order": [
+    "duoi",
+    "tren"
+   ],
+   "anims": {
+    "cast": {
+     "fps": 4,
+     "frames": [
+      {},
+      {},
+      {},
+      {
+       "tren": [
+        0,
+        1
+       ]
+      },
+      {
+       "tren": [
+        0,
+        1
+       ]
+      },
+      {
+       "tren": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "src": "art/tieu-viem/0/tu-the/5-quy.png",
+   "foot": [
+    15,
+    48
+   ],
+   "facing": -1,
+   "parts": {
+    "tren": [
+     [
+      0,
+      0,
+      99,
+      33
+     ]
+    ],
+    "duoi": [
+     [
+      0,
+      0,
+      99,
+      99
+     ]
+    ]
+   },
+   "order": [
+    "duoi",
+    "tren"
+   ],
+   "anims": {
+    "kneel": {
+     "fps": 4,
+     "frames": [
+      {},
+      {},
+      {},
+      {
+       "tren": [
+        0,
+        1
+       ]
+      },
+      {
+       "tren": [
+        0,
+        1
+       ]
+      },
+      {
+       "tren": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "src": "art/tieu-viem/0/tu-the/6-thien.png",
+   "foot": [
+    20,
+    45
+   ],
+   "facing": -1,
+   "parts": {
+    "tren": [
+     [
+      0,
+      0,
+      99,
+      37
+     ]
+    ],
+    "duoi": [
+     [
+      0,
+      0,
+      99,
+      99
+     ]
+    ]
+   },
+   "order": [
+    "duoi",
+    "tren"
+   ],
+   "anims": {
+    "meditate": {
+     "fps": 4,
+     "frames": [
+      {},
+      {},
+      {},
+      {
+       "tren": [
+        0,
+        1
+       ]
+      },
+      {
+       "tren": [
+        0,
+        1
+       ]
+      },
+      {
+       "tren": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
